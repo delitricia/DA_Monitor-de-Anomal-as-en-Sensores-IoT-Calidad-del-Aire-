@@ -5,16 +5,13 @@
 ---
 
 # English
-
-# IoT Sensor Anomaly Monitoring – Air Quality Analysis
-
 ## 1. Project Overview
 
 A **Data Analysis project** focused on monitoring air quality using IoT sensor data.
 
 The objective is to analyze fine particulate matter (PM2.5) measurements, validate data quality, calculate statistical indicators, and identify potential anomalies and elevated pollution levels.
-
 **Note:** This project uses synthetic data for demonstration and educational purposes. The dataset does not originate from real sensors or represent actual environmental measurements.
+
 
 ## 2. Analysis Objectives
 
@@ -24,9 +21,10 @@ The objective is to analyze fine particulate matter (PM2.5) measurements, valida
 - Detect and classify environmental alerts.
 - Compare results across different locations.
 
+
 ## 3. Dataset
 
-Synthetic dataset consisting of 12 records from three sensors:
+Synthetic dataset consisting of 12 records from 1 day in three sensors:
 
 | Sensor | Location | Records |
 |---|---|---:|
@@ -34,52 +32,74 @@ Synthetic dataset consisting of 12 records from three sensors:
 | S_SUR | South | 4 |
 | S_CENTRO | Center | 4 |
 
+
 **Main variables:**
 
 - `sensor_id`: sensor identifier.
 - `hora`: measurement timestamp.
 - `pm25`: PM2.5 particulate matter concentration (µg/m³).
 
+
+
 ## 4. Methodology
 
-The analysis is structured into three main stages:
-
-```mermaid
-flowchart TD
-    A["IoT Sensor Data"] --> B["Data Validation and Cleaning"]
-    B --> C["Statistical Analysis"]
-    C --> D["Average Calculation"]
-    C --> E["Alert Detection"]
-    D --> F["Results Interpretation"]
-    E --> F
-```
+The analysis follows three main steps:
 
 ### 4.1. Data Validation
 
-Null and negative readings are excluded from the analysis.
+Sensor readings are reviewed to identify missing or invalid values.
+
+- Null values are excluded.
+- Negative values are considered invalid.
+- Only valid measurements are used in subsequent calculations.
+
+**Validation criteria:**
 
 $$
-PM_{2.5} \geq 0
+\text{Valid Reading} =
+\begin{cases}
+\text{Yes}, & PM2.5 \geq 0 \\
+\text{No}, & PM2.5 < 0 \text{ or null}
+\end{cases}
 $$
 
-### 4.2. Statistical Analysis
+A Python function, `validacion_lecturas()`, was developed to automate the validation process and separate valid readings from invalid ones.
 
-The average of valid readings is calculated for each sensor:
+### 4.2. Average PM2.5 Calculation
+
+The average PM2.5 concentration is calculated for each sensor by adding its valid measurements and dividing the result by the number of valid readings.
+
+**Calculation:**
 
 $$
-\overline{PM}_{2.5} =
-\frac{\sum_{i=1}^{n} PM_{2.5,i}}{n}
+\text{Average} =
+\frac{\text{Sum of Valid Readings}}
+{\text{Number of Valid Readings}}
 $$
 
-### 4.3. Alert Classification
+This helps compare pollution levels across different locations.
 
-An operational threshold of 50 µg/m³ is established:
+A Python function, `promedio_zona()`, was created to automate the average calculation for each sensor.
 
-| Condition | Classification |
-|---|---|
-| PM2.5 ≤ 50 | No Alert |
-| 50 < PM2.5 ≤ 75 | Moderate Alert |
-| PM2.5 > 75 | Critical Alert |
+### 4.3. Environmental Alert Detection
+
+Measurements are compared against predefined thresholds:
+
+**Alert Classification:**
+
+$$
+\text{Alert Level} =
+\begin{cases}
+\text{No Alert}, & PM2.5 \leq 50 \\
+\text{Moderate}, & 50 < PM2.5 \leq 75 \\
+\text{Critical}, & PM2.5 > 75
+\end{cases}
+$$
+
+A Python function, `alerta_ambiental()`, was developed to automatically identify measurements exceeding these thresholds and classify the corresponding alerts.
+
+This classification helps identify unusually high pollution measurements that may require further investigation.
+
 
 ## 5. Results
 
@@ -92,6 +112,7 @@ An operational threshold of 50 µg/m³ is established:
 | Invalid records | 2 |
 | Invalid records percentage | 16.67% |
 
+
 ### Average PM2.5 by Sensor
 
 | Sensor | Average (µg/m³) |
@@ -99,6 +120,9 @@ An operational threshold of 50 µg/m³ is established:
 | S_NORTE | 66.62 |
 | S_SUR | 19.75 |
 | S_CENTRO | 58.17 |
+
+*NOTE: The low average recorded by the South sensor could indicate relatively good air quality. However, it may also be influenced by a potential sensor malfunction or the limited number of valid measurements available. Therefore, further data collection and sensor validation would be necessary before drawing reliable conclusions about the area's actual air quality.
+
 
 ### Detected Alerts
 
@@ -110,6 +134,7 @@ Three measurements exceed the established threshold:
 
 These results highlight differences between sensors and identify measurements that require further investigation.
 
+
 ## 6. Tools & Technologies
 
 - Python
@@ -117,6 +142,7 @@ These results highlight differences between sensors and identify measurements th
 - GitHub
 
 The project uses Python data structures, functions, conditional statements, loops, and basic statistical operations, without external library dependencies.
+
 
 ## 7. Project Structure
 
@@ -127,12 +153,14 @@ DA_IoT_Sensor_Anomaly_Monitoring/
 └── README.md
 ```
 
+
 ## 8. Potential Improvements
 
 - Integrate real environmental sensor datasets.
 - Analyze temporal trends using time series.
 - Add comparative visualizations across sensors and locations.
 - Investigate anomaly frequency and distribution.
+
 
 ## 9. Notebook
 
@@ -184,46 +212,68 @@ Dataset sintético compuesto por 12 registros de tres sensores:
 - `hora`: hora de registro.
 - `pm25`: concentración de partículas PM2.5 (µg/m³).
 
+
+
 ## 4. Metodología
 
-El análisis se estructura en tres etapas:
-
-```mermaid
-flowchart TD
-    A["Datos de sensores IoT"] --> B["Validación y limpieza"]
-    B --> C["Análisis estadístico"]
-    C --> D["Cálculo de promedios"]
-    C --> E["Detección de alertas"]
-    D --> F["Interpretación de resultados"]
-    E --> F
-```
+El análisis sigue tres etapas principales:
 
 ### 4.1. Validación de datos
 
-Se excluyen los registros nulos y negativos.
+Se revisan las lecturas de los sensores para identificar valores ausentes o inválidos.
+
+- Los valores nulos se excluyen.
+- Los valores negativos se consideran inválidos.
+- Solo las mediciones válidas se utilizan en los cálculos posteriores.
+
+**Criterio de validación:**
 
 $$
-PM_{2.5} \geq 0
+\text{Lectura válida} =
+\begin{cases}
+\text{Sí}, & PM2.5 \geq 0 \\
+\text{No}, & PM2.5 < 0 \text{ o valor nulo}
+\end{cases}
 $$
 
-### 4.2. Análisis estadístico
+Se desarrolló la función de Python `validacion_lecturas()` para automatizar el proceso de validación y separar las lecturas válidas de las inválidas.
 
-Se calcula el promedio de las lecturas válidas por sensor:
+### 4.2. Cálculo del promedio de PM2.5
+
+Se calcula la concentración media de PM2.5 de cada sensor, sumando sus mediciones válidas y dividiendo el resultado entre el número de lecturas válidas.
+
+**Cálculo:**
 
 $$
-\overline{PM}_{2.5} =
-\frac{\sum_{i=1}^{n} PM_{2.5,i}}{n}
+\text{Promedio} =
+\frac{\text{Suma de lecturas válidas}}
+{\text{Número de lecturas válidas}}
 $$
 
-### 4.3. Clasificación de alertas
+Esto permite comparar los niveles de contaminación entre las distintas zonas.
 
-Se establece un umbral operativo de 50 µg/m³:
+Se creó la función de Python `promedio_zona()` para automatizar el cálculo del promedio de cada sensor.
 
-| Condición | Clasificación |
-|---|---|
-| PM2.5 ≤ 50 | Sin alerta |
-| 50 < PM2.5 ≤ 75 | Moderada |
-| PM2.5 > 75 | Crítica |
+### 4.3. Detección de alertas ambientales
+
+Las mediciones se comparan con los siguientes umbrales establecidos:
+
+**Clasificación de alertas:**
+
+$$
+\text{Nivel de alerta} =
+\begin{cases}
+\text{Sin alerta}, & PM2.5 \leq 50 \\
+\text{Moderada}, & 50 < PM2.5 \leq 75 \\
+\text{Crítica}, & PM2.5 > 75
+\end{cases}
+$$
+
+Se desarrolló la función de Python `alerta_ambiental()` para identificar automáticamente las mediciones que superan estos umbrales y clasificar las alertas correspondientes.
+
+Esta clasificación permite detectar concentraciones elevadas de partículas contaminantes que pueden requerir una revisión más detallada.
+
+
 
 ## 5. Resultados
 
@@ -236,6 +286,7 @@ Se establece un umbral operativo de 50 µg/m³:
 | Registros inválidos | 2 |
 | Porcentaje inválido | 16,67 % |
 
+
 ### Promedio de PM2.5 por sensor
 
 | Sensor | Promedio (µg/m³) |
@@ -244,8 +295,10 @@ Se establece un umbral operativo de 50 µg/m³:
 | S_SUR | 19,75 |
 | S_CENTRO | 58,17 |
 
-### Alertas detectadas
+*NOTA: El bajo promedio registrado por el sensor de la zona sur podría indicar una calidad del aire relativamente buena. Sin embargo, este resultado también podría estar condicionado por un posible fallo del sensor o por el número limitado de mediciones válidas disponibles. Por ello, sería necesario recopilar más datos y verificar el correcto funcionamiento del sensor antes de extraer conclusiones fiables sobre la calidad real del aire en esta zona.
 
+
+### Alertas detectadas
 Se identifican tres mediciones por encima del umbral establecido:
 
 - **S_NORTE:** 185 µg/m³ — Alerta crítica.
