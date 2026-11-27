@@ -121,7 +121,11 @@ This classification helps identify unusually high pollution measurements that ma
 | S_SUR | 19.75 |
 | S_CENTRO | 58.17 |
 
-*NOTE: The low average recorded by the South sensor could indicate relatively good air quality. However, it may also be influenced by a potential sensor malfunction or the limited number of valid measurements available. Therefore, further data collection and sensor validation would be necessary before drawing reliable conclusions about the area's actual air quality.
+**Notes:**
+
+> **S_NORTE:** The high average is influenced by an unusually high reading (185 µg/m³), compared to the other measurements (28 and 21 µg/m³). This could indicate a temporary pollution spike or a potential sensor malfunction.
+
+> **S_SUR:** The low average could indicate relatively good air quality. However, it may also be influenced by a potential sensor malfunction or the limited number of valid measurements. Further data collection and sensor validation would be necessary before drawing reliable conclusions.
 
 
 ### Detected Alerts
@@ -157,6 +161,7 @@ DA_IoT_Sensor_Anomaly_Monitoring/
 ## 8. Potential Improvements
 
 - Integrate real environmental sensor datasets.
+- Collect a larger volume of measurements to obtain more reliable and representative metrics.
 - Analyze temporal trends using time series.
 - Add comparative visualizations across sensors and locations.
 - Investigate anomaly frequency and distribution.
@@ -188,6 +193,7 @@ El objetivo es analizar mediciones de partículas finas (PM2.5), validar la cali
 
 **Nota:** El proyecto utiliza datos sintéticos con fines demostrativos. No proceden de sensores reales ni representan mediciones ambientales de una ciudad.
 
+
 ## 2. Objetivos del análisis
 
 - Validar y depurar las lecturas de los sensores.
@@ -195,6 +201,7 @@ El objetivo es analizar mediciones de partículas finas (PM2.5), validar la cali
 - Calcular la concentración media de PM2.5 por sensor.
 - Detectar y clasificar alertas ambientales.
 - Comparar los resultados entre distintas zonas.
+
 
 ## 3. Dataset
 
@@ -213,10 +220,10 @@ Dataset sintético compuesto por 12 registros de tres sensores:
 - `pm25`: concentración de partículas PM2.5 (µg/m³).
 
 
-
 ## 4. Metodología
 
 El análisis sigue tres etapas principales:
+
 
 ### 4.1. Validación de datos
 
@@ -238,6 +245,7 @@ $$
 
 Se desarrolló la función de Python `validacion_lecturas()` para automatizar el proceso de validación y separar las lecturas válidas de las inválidas.
 
+
 ### 4.2. Cálculo del promedio de PM2.5
 
 Se calcula la concentración media de PM2.5 de cada sensor, sumando sus mediciones válidas y dividiendo el resultado entre el número de lecturas válidas.
@@ -253,6 +261,7 @@ $$
 Esto permite comparar los niveles de contaminación entre las distintas zonas.
 
 Se creó la función de Python `promedio_zona()` para automatizar el cálculo del promedio de cada sensor.
+
 
 ### 4.3. Detección de alertas ambientales
 
@@ -274,7 +283,6 @@ Se desarrolló la función de Python `alerta_ambiental()` para identificar autom
 Esta clasificación permite detectar concentraciones elevadas de partículas contaminantes que pueden requerir una revisión más detallada.
 
 
-
 ## 5. Resultados
 
 ### Calidad de los datos
@@ -291,11 +299,15 @@ Esta clasificación permite detectar concentraciones elevadas de partículas con
 
 | Sensor | Promedio (µg/m³) |
 |---|---:|
-| S_NORTE | 66,62 |
-| S_SUR | 19,75 |
-| S_CENTRO | 58,17 |
+| S_NORTE | 66.62 |
+| S_SUR | 19.75 |
+| S_CENTRO | 58.17 |
 
-*NOTA: El bajo promedio registrado por el sensor de la zona sur podría indicar una calidad del aire relativamente buena. Sin embargo, este resultado también podría estar condicionado por un posible fallo del sensor o por el número limitado de mediciones válidas disponibles. Por ello, sería necesario recopilar más datos y verificar el correcto funcionamiento del sensor antes de extraer conclusiones fiables sobre la calidad real del aire en esta zona.
+**Observaciones:**
+
+> **S_NORTE:** El promedio elevado está influenciado por una medición excepcionalmente alta (185 µg/m³), en comparación con las otras lecturas (28 y 21 µg/m³). Esto podría indicar un pico puntual de contaminación o un posible fallo del sensor.
+
+> **S_SUR:** El promedio bajo podría indicar una calidad del aire relativamente buena. Sin embargo, también podría estar condicionado por un posible fallo del sensor o por el número limitado de mediciones válidas. Sería necesario recopilar más datos y verificar el funcionamiento del sensor antes de extraer conclusiones fiables.
 
 
 ### Alertas detectadas
@@ -307,6 +319,7 @@ Se identifican tres mediciones por encima del umbral establecido:
 
 Los resultados permiten identificar diferencias entre sensores y localizar mediciones que requieren una revisión más detallada.
 
+
 ## 6. Herramientas utilizadas
 
 - Python
@@ -314,6 +327,7 @@ Los resultados permiten identificar diferencias entre sensores y localizar medic
 - GitHub
 
 Se emplean estructuras de datos, funciones, condicionales, bucles y operaciones estadísticas básicas, sin dependencias externas.
+
 
 ## 7. Estructura del proyecto
 
@@ -326,10 +340,11 @@ DA_Monitor-de-Anomalias-en-Sensores-IoT/
 
 ## 8. Posibles mejoras
 
-- Incorporar datos reales de sensores ambientales.
+- Incorporar datasets reales de sensores ambientales.
+- Recopilar un mayor volumen de mediciones para obtener métricas más fiables y representativas.
 - Analizar tendencias temporales mediante series de tiempo.
-- Añadir visualizaciones comparativas por sensor y zona.
-- Estudiar la frecuencia y distribución de anomalías.
+- Añadir visualizaciones comparativas entre sensores y zonas.
+- Investigar la frecuencia y distribución de anomalías.
 
 ## 9. Notebook
 
